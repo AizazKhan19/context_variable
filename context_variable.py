@@ -2,6 +2,7 @@ import logging
 from dotenv import load_dotenv
 from livekit.agents import JobContext, JobProcess, Agent, AgentSession, AgentServer, cli, inference
 from livekit.plugins import silero
+from livekit.plugins import groq
 
 load_dotenv()
 
@@ -47,7 +48,8 @@ async def entrypoint(ctx: JobContext):
 
     session = AgentSession(
         stt = inference.STT(model="deepgram/nova-3-general"),
-        llm=inference.LLM(model="openai/gpt-4.1-mini"),
+        # llm=inference.LLM(model="openai/gpt-4.1-mini"),
+        llm=groq.LLM(model="llama-3.1-8b-instant", temperature = 0.4),
         tts=inference.TTS(model="cartesia/sonic-3", voice="9626c31c-bec5-4cca-baa8-f8ba9e84c8bc"),
         vad=ctx.proc.userdata["vad"],
         preemptive_generation=True,
